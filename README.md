@@ -33,7 +33,8 @@ SITE_URL=https://example.com pnpm build   # writes build/client/
 Dependencies are updated once a month, by the owner or an agent. At 09:00 on the 1st, a scheduled Claude Code routine opens an "Update dependencies (YYYY-MM)" issue labelled `ready-for-agent`. Work it on a `<n>-update-deps` branch like any other issue.
 
 1. Run `pnpm outdated` and `pnpm audit`. If both are clean, close the issue with their output as a comment, with no PR.
-2. Run `pnpm update -i --latest` and select the patch and minor updates. Range operators are kept, so `typescript` stays on `~`: its minors can break.
+2. Run `pnpm update`. It takes every patch and minor update the ranges in `package.json` allow, and refreshes indirect packages too. Range operators are kept, so `typescript` stays on `~`: its minors can break.
+   - A `^` range on a 0.x package, such as `steiger`, excludes its next minor, which can break. Read its release notes, then raise it with `pnpm update <package>@^<version>`.
    - `@types/node` follows the Node major in `engines`, not the latest.
    - Take pnpm's minor and patch updates in `packageManager`, and Node's patches with `nvm install`. Node and pnpm majors get their own issue, since they move `engines`, `.nvmrc`, `@types/node` and this README together.
 3. Give each major its own PR. If its ecosystem isn't ready (say, typescript-eslint doesn't support it yet), open a standing `ready-for-human` issue such as "Upgrade to TypeScript 7", and comment on it each month with what still blocks it.
